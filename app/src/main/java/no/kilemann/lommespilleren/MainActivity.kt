@@ -3,6 +3,8 @@ package no.kilemann.lommespilleren
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -32,6 +34,11 @@ class MainActivity : Activity() {
     private var future: ListenableFuture<MediaController>? = null
     private var controller: MediaController? = null
     private var loading = false
+    private val voice by lazy { Voice(this) }
+    private lateinit var logView: TextView
+    private val refreshLog = object : Runnable {
+        override fun run() { renderLog(); ui.postDelayed(this, 2000) }
+    }
 
     private lateinit var title: TextView
     private lateinit var sub: TextView
@@ -59,6 +66,11 @@ class MainActivity : Activity() {
         status = findViewById(R.id.status)
         play = findViewById(R.id.play)
         shuffle = findViewById(R.id.shuffle)
+        logView = findViewById(R.id.log)
+        findViewById<Button>(R.id.voiceOn).setOnClickListener { Prefs.setVoice(this, !Prefs.voice(this)); render() }
+        findViewById<Button>(R.id.voiceTest).setOnClickListener { voice.say("resume", force = true) }
+        findViewById<Button>(R.id.copyLog).setOnClickListener { copyLog() }
+        findViewById<Button>(R.id.clearLog).setOnClickListener { EventLog.clear(this); renderLog() }
         findViewById<TextView>(R.id.ver).text = "v" + BuildConfig.VERSION_NAME
         findViewById<Button>(R.id.info).setOnClickListener { showInfo() }
         findViewById<Button>(R.id.pick).setOnClickListener { pickFolder() }
@@ -80,7 +92,8 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         val token = SessionToken(this, ComponentName(this, PlaybackService::class.java))
-        val f = MediaController.Builder(this, token).buildAsync()
+        val hints = Bundle().apply { putBoolean(HINT_APP, true) }   // tjenesten skiller appens knapper fra headsettet
+        val f = MediaController.Builder(this, token).setConnectionHints(hints).buildAsync()
         future = f
         f.addListener({
             val c = try { f.get() } catch (e: Exception) { null } ?: return@addListener
@@ -89,9 +102,11 @@ class MainActivity : Activity() {
             if (c.mediaItemCount == 0) loadSavedFolder()
             render()
         }, ContextCompat.getMainExecutor(this))
+        ui.post(refreshLog)
     }
 
     override fun onStop() {
+        ui.removeCallbacks(refreshLog)
         controller?.removeListener(listener)
         future?.let { MediaController.releaseFuture(it) }
         future = null
@@ -145,6 +160,7 @@ class MainActivity : Activity() {
                     else -> {
                         val name = FolderScan.folderName(uri)
                         prefs.edit().putString(KEY_FOLDER_NAME, name).putInt(KEY_COUNT, tracks.size).apply()
+                        EventLog.add(this, "Mappe valgt: $name (${tracks.size} sanger)")
                         val shuffleOn = prefs.getBoolean(KEY_SHUFFLE, true)
                         val start = if (shuffleOn) Random.nextInt(tracks.size) else 0
                         c.setMediaItems(tracks.map { toItem(it, name) }, start, 0L)
@@ -190,6 +206,20 @@ class MainActivity : Activity() {
         play.setImageResource(if (c?.isPlaying == true) R.drawable.ic_pause else R.drawable.ic_play)
         val on = prefs.getBoolean(KEY_SHUFFLE, true)
         shuffle.text = getString(if (on) R.string.shuffle_on else R.string.shuffle_off)
+        findViewById<Button>(R.id.voiceOn).text = getString(if (Prefs.voice(this)) R.string.voice_on else R.string.voice_off)
+    }
+
+    private fun renderLog() {
+        val lines = EventLog.read(this)
+        logView.text = if (lines.isEmpty()) getString(R.string.log_empty) else lines.asReversed().joinToString("\n")
+    }
+
+    private fun copyLog() {
+        val text = EventLog.copyText(BuildConfig.VERSION_NAME, EventLog.read(this))
+        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Lommespilleren logg", text))
+        val b = findViewById<Button>(R.id.copyLog)
+        b.text = getString(R.string.copied)
+        ui.postDelayed({ b.text = getString(R.string.copy_log) }, 2000)
     }
 
     private fun showInfo() {
@@ -201,6 +231,7 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        const val HINT_APP = "lommespilleren.app"
         private const val REQ_TREE = 1
         private const val REQ_NOTIF = 2
         private const val KEY_FOLDER = "folder"
