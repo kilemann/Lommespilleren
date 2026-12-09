@@ -2,6 +2,8 @@ package no.kilemann.lommespilleren
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -19,10 +21,38 @@ import androidx.media3.session.SessionResult
 class PlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
     private var errorsInRow = 0
+    private lateinit var exo: ExoPlayer
+    private val h = Handler(Looper.getMainLooper())
+    private var gainFor: String? = null
+    /** Lagrer sang og posisjon hvert 10. s mens den spiller, så appen kan fortsette der du slapp */
+    private val saver = object : Runnable {
+        override fun run() { if (exo.isPlaying) saveLast(); h.postDelayed(this, 10_000) }
+    }
+
+    private fun saveLast() {
+        val id = exo.currentMediaItem?.mediaId ?: return
+        Prefs.saveLast(this, id, exo.currentPosition)
+    }
+
+    /** Jevnt lydnivå: les lydnivået fra fila og demp sterke sanger. */
+    private fun applyGain(tracks: androidx.media3.common.Tracks) {
+        val id = exo.currentMediaItem?.mediaId ?: return
+        if (!Prefs.evenVolume(this)) { exo.volume = 1f; gainFor = null; return }
+        if (tracks.isEmpty || id == gainFor) return
+        val entries = ArrayList<String>()
+        for (g in tracks.groups) for (i in 0 until g.length) {
+            val md = g.getTrackFormat(i).metadata ?: continue
+            for (j in 0 until md.length()) entries += md.get(j).toString()
+        }
+        val gain = Loudness.trackGain(entries)
+        exo.volume = Loudness.factor(gain)
+        gainFor = id
+        EventLog.add(this, "  " + Loudness.describe(gain))
+    }
 
     override fun onCreate() {
         super.onCreate()
-        val exo = ExoPlayer.Builder(this)
+        exo = ExoPlayer.Builder(this)
             .setAudioAttributes(
                 AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(),
                 /* handleAudioFocus = */ true,
@@ -43,11 +73,13 @@ class PlaybackService : MediaSessionService() {
                     exo.play()
                 } else EventLog.add(this@PlaybackService, "Filfeil: $name (${error.errorCodeName}), stopper")
             }
-            override fun onIsPlayingChanged(isPlaying: Boolean) { if (isPlaying) errorsInRow = 0 }
+            override fun onIsPlayingChanged(isPlaying: Boolean) { if (isPlaying) errorsInRow = 0 else saveLast() }
+            override fun onTracksChanged(tracks: androidx.media3.common.Tracks) = applyGain(tracks)
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 val t = mediaItem?.mediaMetadata?.title ?: return
                 val how = if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) " (automatisk)" else ""
                 EventLog.add(this@PlaybackService, "Ny sang: $t$how")
+                saveLast()
             }
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 if (playWhenReady) return
@@ -61,6 +93,7 @@ class PlaybackService : MediaSessionService() {
                     EventLog.add(this@PlaybackService, "Lyden avbrutt et øyeblikk (varsel eller samtale)")
             }
         })
+        h.postDelayed(saver, 10_000)
         val player = HeadsetPlayer(this, exo, Voice(this))
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
@@ -89,6 +122,8 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        h.removeCallbacks(saver)
+        saveLast()
         session?.run { player.release(); release() }
         session = null
         super.onDestroy()

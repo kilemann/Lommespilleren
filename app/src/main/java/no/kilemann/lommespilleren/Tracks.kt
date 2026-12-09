@@ -23,6 +23,17 @@ object Tracks {
         return base.trim().ifEmpty { name }
     }
 
+    /** Øverste undermappe sangen ligger i («» = rett i valgt mappe). */
+    fun top(folder: String): String = folder.substringBefore('/')
+
+    /** Sangene som skal spilles: uten valgte bort undermapper og uten sanger merket «spill aldri». */
+    fun filter(tracks: List<Track>, skipFolders: Set<String>, skipUris: Set<String>): List<Track> =
+        tracks.filter { top(it.folder) !in skipFolders && it.uri !in skipUris }
+
+    /** Øverste undermapper med antall sanger, sortert («» først). */
+    fun topFolders(tracks: List<Track>): List<Pair<String, Int>> =
+        tracks.groupingBy { top(it.folder) }.eachCount().toList().sortedBy { it.first.lowercase() }
+
     /** Tid som m:ss (eller t:mm:ss over en time). */
     fun time(ms: Long): String {
         val s = (ms.coerceAtLeast(0) / 1000).toInt()
