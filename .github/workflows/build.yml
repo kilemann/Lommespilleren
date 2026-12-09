@@ -56,5 +56,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          { echo 'Bygg feilet. Siste del av loggen:'; echo '```'; grep -E "^e: |error:|FAILED|What went wrong|^> |Could not|Exception" build.log | head -60; echo '---'; tail -n 80 build.log; echo '```'; } > kommentar.md 2>/dev/null || echo "Ingen logg" > kommentar.md
+          { echo 'Bygg feilet. Siste del av loggen:'; echo '```'; grep -E "^e: |^error:|Check failed|FAILED|Could not|Exception" build.log | head -60; echo '---'; grep -A12 "What went wrong" build.log | head -40; echo '---'; grep -v "^> Task" build.log | tail -n 40; echo '```'; } > kommentar.md 2>/dev/null || echo "Ingen logg" > kommentar.md
           gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -F body=@kommentar.md
