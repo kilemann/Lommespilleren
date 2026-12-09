@@ -26,6 +26,13 @@ class TracksTest {
         assertEquals(".mp3", Tracks.niceName(".mp3"))
     }
 
+    @Test fun tidVises() {
+        assertEquals("0:00", Tracks.time(0))
+        assertEquals("0:00", Tracks.time(-5))
+        assertEquals("3:07", Tracks.time(187_400))
+        assertEquals("1:02:05", Tracks.time(3_725_000))
+    }
+
     @Test fun sorteresEtterMappeOgNavnUtenHensynTilStoreBokstaver() {
         val t = listOf(Track("3", "b.mp3", "Z"), Track("1", "B.mp3", ""), Track("2", "a.mp3", ""), Track("4", "a.mp3", "z"))
         assertEquals(listOf("2", "1", "4", "3"), Tracks.sorted(t).map { it.uri })

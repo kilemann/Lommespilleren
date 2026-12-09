@@ -3,19 +3,19 @@
     <string name="app_name">Lommespilleren</string>
     <string name="no_folder">Ingen mappe valgt</string>
     <string name="folder_info">%1$s · %2$d sanger</string>
-    <string name="pick">Velg mappe …</string>
-    <string name="no_song">Ingen sang</string>
+    <string name="pick">📁  Velg mappe …</string>
+    <string name="no_song">Klar til å spille</string>
     <string name="reading">Leser mappa …</string>
     <string name="read_failed">Klarte ikke å lese mappa. Velg den på nytt.</string>
     <string name="no_songs">Fant ingen sanger i mappa.</string>
     <string name="folder_lost">Appen har mistet tilgangen til mappa. Velg den på nytt.</string>
-    <string name="shuffle_on">⤮ Shuffle på</string>
-    <string name="shuffle_off">→ Shuffle av</string>
+    <string name="shuffle_on">⤮  Shuffle</string>
+    <string name="shuffle_off">→  I rekkefølge</string>
     <string name="note">Sangene spilles rett fra mappa. Ingenting kopieres eller lastes opp, og appen bruker ikke nett.</string>
     <string name="voice_head">Stemme</string>
     <string name="voice_note">Sier «Pause», «Resume» og «Next» når du trykker på headsettet. Knappene i appen gir ingen stemme.</string>
-    <string name="voice_on">🗣 Stemme: på</string>
-    <string name="voice_off">🗣 Stemme: av</string>
+    <string name="voice_on">Stemme: på</string>
+    <string name="voice_off">Stemme: av</string>
     <string name="voice_test">▶ Test stemme</string>
     <string name="log_head">Hendelseslogg</string>
     <string name="log_note">Hva som startet, stoppet eller byttet musikken. Nyeste øverst.</string>
@@ -23,5 +23,5 @@
     <string name="clear_log">Tøm logg</string>
     <string name="copied">✓ Kopiert</string>
     <string name="log_empty">Loggen er tom.</string>
-    <string name="info_text">Slik bruker du den:\n\n• Trykk «Velg mappe» og velg mappa med musikken din (f.eks. Music). Undermapper tas med. Appen husker mappa.\n• Trykk ▶ for å spille. Musikken fortsetter med låst skjerm.\n• Headset og låseskjerm: spill/pause, neste og forrige.\n• Kobles headsettet fra, settes musikken på pause.\n• Stemmen sier hva du gjorde når du trykker på headsettet. Den kan slås av.\n• Hendelsesloggen viser hva som skjedde. «Kopier logg» kopierer den, så du kan lime den inn i en melding.\n\nVersjoner:\n\nv0.2.0 – Stemme ved trykk på headsettet («Pause», «Resume», «Next», «Play»), hendelseslogg med «Kopier logg».\n\nv0.1.1 – Toppen av appen ligger ikke lenger under statuslinja, så (i) kan trykkes. Nye ikoner på knappene.\n\nv0.1.0 – Første versjon av appen: mappevalg som huskes, shuffle, spill/pause/neste/forrige, styring fra headset og låseskjerm, avspilling i bakgrunnen.</string>
+    <string name="info_text">Slik bruker du den:\n\n• Trykk mappeknappen og velg mappa med musikken din (f.eks. Music). Undermapper tas med. Appen husker mappa.\n• Trykk ▶ for å spille. Musikken fortsetter med låst skjerm.\n• Headset og låseskjerm: spill/pause, neste og forrige.\n• Kobles headsettet fra, settes musikken på pause.\n• Stemmen sier hva du gjorde når du trykker på headsettet. Den kan slås av.\n• Hendelsesloggen viser hva som skjedde. «Kopier logg» kopierer den, så du kan lime den inn i en melding.\n\nVersjoner:\n\nv0.3.0 – Nytt utseende: kassett med spoler som går rundt mens musikken spiller, tidslinje du kan spole i, mappe og shuffle som knapper, hendelseslogg som åpnes ved trykk.\n\nv0.2.0 – Stemme ved trykk på headsettet («Pause», «Resume», «Next», «Play»), hendelseslogg med «Kopier logg».\n\nv0.1.1 – Toppen av appen ligger ikke lenger under statuslinja, så (i) kan trykkes. Nye ikoner på knappene.\n\nv0.1.0 – Første versjon av appen: mappevalg som huskes, shuffle, spill/pause/neste/forrige, styring fra headset og låseskjerm, avspilling i bakgrunnen.</string>
 </resources>

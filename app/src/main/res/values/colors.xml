@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#FF1D1B16</color>
-    <color name="card">#FF2A2620</color>
+    <color name="bg">#FF1A1814</color>
+    <color name="card">#FF262219</color>
     <color name="text">#FFF3EBDD</color>
-    <color name="muted">#FFB5AA97</color>
+    <color name="muted">#FFA99E8B</color>
     <color name="accent">#FFE8833A</color>
 </resources>
