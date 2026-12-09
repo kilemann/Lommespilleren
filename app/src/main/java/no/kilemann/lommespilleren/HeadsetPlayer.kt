@@ -34,10 +34,13 @@ class HeadsetPlayer(private val ctx: Context, player: Player, private val voice:
         if (ext && wasPlaying) voice.say("pause")
     }
 
-    override fun seekToNext() = next()
-    override fun seekToNextMediaItem() = next()
+    override fun seekToNext() = goNext()
+    override fun seekToNextMediaItem() = goNext()
+    @Deprecated("Gammelt navn i Player, sendes samme vei")
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun next() = goNext()
 
-    private fun next() {
+    private fun goNext() {
         val ext = external
         val s = src(); takeExternal()
         EventLog.add(ctx, "Neste ($s)")
