@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lommespilleren</string>
+    <string name="no_folder">Ingen mappe valgt</string>
+    <string name="folder_info">%1$s · %2$d sanger</string>
+    <string name="pick">Velg mappe …</string>
+    <string name="no_song">Ingen sang</string>
+    <string name="reading">Leser mappa …</string>
+    <string name="read_failed">Klarte ikke å lese mappa. Velg den på nytt.</string>
+    <string name="no_songs">Fant ingen sanger i mappa.</string>
+    <string name="folder_lost">Appen har mistet tilgangen til mappa. Velg den på nytt.</string>
+    <string name="shuffle_on">⤮ Shuffle på</string>
+    <string name="shuffle_off">→ Shuffle av</string>
+    <string name="note">Sangene spilles rett fra mappa. Ingenting kopieres eller lastes opp, og appen bruker ikke nett.</string>
+    <string name="info_text">Slik bruker du den:\n\n• Trykk «Velg mappe» og velg mappa med musikken din (f.eks. Music). Undermapper tas med. Appen husker mappa.\n• Trykk ▶ for å spille. Musikken fortsetter med låst skjerm.\n• Headset og låseskjerm: spill/pause, neste og forrige.\n• Kobles headsettet fra, settes musikken på pause.\n\nVersjoner:\n\nv0.1.0 – Første versjon av appen: mappevalg som huskes, shuffle, spill/pause/neste/forrige, styring fra headset og låseskjerm, avspilling i bakgrunnen.</string>
+</resources>

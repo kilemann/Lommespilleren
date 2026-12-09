@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kassett, samme motiv som nettappen -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#E8833A" android:pathData="M28,34h52a4,4 0 0 1 4,4v32a4,4 0 0 1 -4,4h-52a4,4 0 0 1 -4,-4v-32a4,4 0 0 1 4,-4z" />
+    <path android:fillColor="#F5E6C8" android:pathData="M31,39h46v17h-46z" />
+    <path android:fillColor="#2A2620" android:pathData="M36,47.5a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z" />
+    <path android:fillColor="#2A2620" android:pathData="M62,47.5a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z" />
+    <path android:fillColor="#2A2620" android:pathData="M46,46h16v3h-16z" />
+    <path android:fillColor="#C96A26" android:pathData="M37,74l4,-10h26l4,10z" />
+</vector>

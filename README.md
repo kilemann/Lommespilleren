@@ -1,1 +1,24 @@
 # Lommespilleren
+Musikkspiller for Android: shuffle fra en mappe på telefonen, styres med Bluetooth-headset og låseskjerm, spiller videre med låst skjerm, bruker ikke nett.
+
+**Versjon:** 0.1.0 · Nedlasting: https://kilemann.github.io/Lommespilleren/
+
+Etterfølger for nettappen Lommespiller (repo Runlikehell.io). Nettappen kunne ikke bytte sang med låst skjerm fordi Chrome ikke lar en nettside starte ny lyd i bakgrunnen. En ekte app spiller i en bakgrunnstjeneste med varsel, slik Android forventer for musikk.
+
+## Oppbygging
+- `app/` – Android-appen (Kotlin, Media3/ExoPlayer)
+  - `PlaybackService.kt` – avspillingen, i bakgrunnstjeneste med MediaSession (headset, låseskjerm, varsel)
+  - `MainActivity.kt` – skjermen: mappevalg, spill/pause/neste/forrige, shuffle, info (i)
+  - `FolderScan.kt` – leser lydfiler i valgt mappe og undermapper (Androids mappevalg)
+  - `Tracks.kt` – ren logikk (filtyper, navn, sortering), med enhetstester
+- `index.html` – nedlastingsside (GitHub Pages)
+- `package.json` – versjonen (leses av appen ved bygging og av samlesida)
+- `signing/lommespilleren.jks` – fast signeringsnøkkel, så nye versjoner kan installeres over de gamle. Den ligger åpent i repoet: det er greit for en privat app som bare installeres herfra, men den kan flyttes til GitHub-hemmeligheter senere (krever én avinstallering).
+
+## Bygging
+GitHub Actions (`.github/workflows/build.yml`) bygger ved hver push til `main`: sjekker versjonen, kjører enhetstestene, bygger APK og legger den i en GitHub-release (`v<versjon>`). APK-fila lagres ikke som artifact. Feiler bygget, legges loggen som kommentar på commiten.
+
+Lokalt (krever Android SDK): `gradle testDebugUnitTest assembleRelease`
+
+## Versjoner
+- **0.1.0** – Første versjon av appen: mappevalg som huskes, shuffle, spill/pause/neste/forrige, styring fra headset og låseskjerm, avspilling i bakgrunnstjeneste. Pause når headsettet kobles fra. Fil som ikke kan spilles hoppes over.
