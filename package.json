@@ -1,6 +1,6 @@
 {
   "name": "lommespilleren",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Lommespilleren – musikkspiller for Android. Versjonen her styrer appen (versionName) og vises på samlesida."
 }

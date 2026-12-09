@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
@@ -20,8 +21,10 @@
 
             <Button
                 android:id="@+id/info"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:minWidth="48dp"
+                android:padding="0dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="Info"
                 android:text="ⓘ"
@@ -85,43 +88,49 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <Button
+                <ImageButton
                     android:id="@+id/prev"
                     android:layout_width="72dp"
                     android:layout_height="72dp"
+                    android:background="@drawable/btn_dark"
                     android:contentDescription="Forrige"
-                    android:text="⏮"
-                    android:textSize="26sp" />
+                    android:scaleType="center"
+                    android:src="@drawable/ic_prev" />
 
-                <Button
+                <ImageButton
                     android:id="@+id/play"
                     android:layout_width="96dp"
                     android:layout_height="96dp"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="12dp"
-                    android:backgroundTint="@color/accent"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/btn_accent"
                     android:contentDescription="Spill eller pause"
-                    android:text="▶"
-                    android:textSize="34sp" />
+                    android:scaleType="center"
+                    android:src="@drawable/ic_play" />
 
-                <Button
+                <ImageButton
                     android:id="@+id/next"
                     android:layout_width="72dp"
                     android:layout_height="72dp"
+                    android:background="@drawable/btn_dark"
                     android:contentDescription="Neste"
-                    android:text="⏭"
-                    android:textSize="26sp" />
+                    android:scaleType="center"
+                    android:src="@drawable/ic_next" />
             </LinearLayout>
         </LinearLayout>
 
         <Button
             android:id="@+id/shuffle"
+            android:textAllCaps="false"
+            android:textSize="17sp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp" />
 
         <Button
             android:id="@+id/pick"
+            android:textAllCaps="false"
+            android:textSize="17sp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

@@ -11,9 +11,13 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
@@ -33,7 +37,7 @@ class MainActivity : Activity() {
     private lateinit var sub: TextView
     private lateinit var folder: TextView
     private lateinit var status: TextView
-    private lateinit var play: Button
+    private lateinit var play: ImageButton
     private lateinit var shuffle: Button
 
     private val listener = object : Player.Listener {
@@ -43,6 +47,12 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        // Android 15+ tegner appen helt ut til kantene: gi plass til statuslinja og navigasjonslinja (0.1.1)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById<View>(R.id.root)) { v, insets ->
+            val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            insets
+        }
         title = findViewById(R.id.title)
         sub = findViewById(R.id.sub)
         folder = findViewById(R.id.folder)
@@ -53,8 +63,8 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.info).setOnClickListener { showInfo() }
         findViewById<Button>(R.id.pick).setOnClickListener { pickFolder() }
         play.setOnClickListener { togglePlay() }
-        findViewById<Button>(R.id.next).setOnClickListener { controller?.seekToNextMediaItem() }
-        findViewById<Button>(R.id.prev).setOnClickListener { controller?.seekToPrevious() }
+        findViewById<ImageButton>(R.id.next).setOnClickListener { controller?.seekToNextMediaItem() }
+        findViewById<ImageButton>(R.id.prev).setOnClickListener { controller?.seekToPrevious() }
         shuffle.setOnClickListener {
             val on = !prefs.getBoolean(KEY_SHUFFLE, true)
             prefs.edit().putBoolean(KEY_SHUFFLE, on).apply()
@@ -177,7 +187,7 @@ class MainActivity : Activity() {
         val md = c?.mediaMetadata
         title.text = md?.title ?: getString(R.string.no_song)
         sub.text = md?.artist ?: ""
-        play.text = if (c?.isPlaying == true) "⏸" else "▶"
+        play.setImageResource(if (c?.isPlaying == true) R.drawable.ic_pause else R.drawable.ic_play)
         val on = prefs.getBoolean(KEY_SHUFFLE, true)
         shuffle.text = getString(if (on) R.string.shuffle_on else R.string.shuffle_off)
     }
