@@ -49,7 +49,7 @@ class MainActivity : Activity() {
         private var n = 0
         override fun run() {
             renderPosition()
-            if (logOpen && n++ % 4 == 0) renderLog()
+            if (n++ % 4 == 0) renderLog()   // overskriften (med antall linjer) vises alltid, også når loggen er lukket
             ui.postDelayed(this, 500)
         }
     }
@@ -122,6 +122,7 @@ class MainActivity : Activity() {
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF)
         render()
+        renderLog()
     }
 
     override fun onStart() {
